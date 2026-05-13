@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van citroen naar commercieel econoom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber-light: #FAEEDA;
+    --amber-mid:   #EF9F27;
+    --amber-dark:  #633806;
+    --green-light: #EAF3DE;
+    --green-dark:  #27500A;
+    --purple-light:#EEEDFE;
+    --purple-dark: #3C3489;
+    --teal-light:  #E1F5EE;
+    --teal-dark:   #085041;
+    --coral-light: #FAECE7;
+    --coral-dark:  #712B13;
+    --text-main:   #1a1a18;
+    --text-muted:  #6b6b62;
+    --bg:          #FDFCF7;
+    --card-bg:     #FFFFFF;
+    --border:      rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 36px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px 4px;
+  }
+
+  .step-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 6px;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+  }
+
+  .step-btn:hover { transform: translateY(-2px); }
+
+  .step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 2.5px solid transparent;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .step-btn.active .step-circle {
+    border-color: var(--amber-mid);
+    transform: scale(1.12);
+    box-shadow: 0 4px 16px rgba(186,117,23,0.18);
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+
+  .step-btn.active .step-label { color: var(--text-main); }
+
+  .connector {
+    width: 32px;
+    flex-shrink: 0;
+    height: 1.5px;
+    background: linear-gradient(to right, #EF9F27, #BA7517);
+    margin-bottom: 22px;
+    opacity: 0.4;
+  }
+
+  .detail-card {
+    max-width: 580px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+    animation: fadeSlide 0.25s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-jaar {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 8px;
+  }
+
+  .detail-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .detail-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .detail-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-main);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 580px;
+    margin: 20px auto 0;
+  }
+
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-btn:hover { background: var(--amber-light); color: var(--amber-dark); }
+  .nav-btn:disabled { opacity: 0.25; cursor: default; }
+  .nav-btn:disabled:hover { background: var(--card-bg); color: var(--text-muted); }
+
+  .dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--amber-mid);
+    transform: scale(1.3);
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 12px;
+    color: #bbb;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Van citroen naar commercieel econoom</h1>
+<p class="page-subtitle">Mijn leerproces als limoncello — stap voor stap gerijpt</p>
+
+<div class="timeline-row" id="timelineRow"></div>
+<div class="detail-card" id="detailCard"></div>
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Vorige</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Volgende →</button>
+</div>
+
+<p class="footer-note">Persoonlijk Leiderschap · Jaar 1 t/m Jaar 4</p>
+
+<script>
+const steps = [
+  {
+    icon: "🍋",
+    label: "Jaar 1\nCitroen",
+    bg: "#FAEEDA",
+    jaar: "Jaar 1",
+    title: "De hele citroen",
+    meta: "Rauw, onbewerkt, vol potentieel",
+    body: "Ik start de opleiding als een onbewerkte citroen — vol energie en mogelijkheden, maar nog niet klaar voor gebruik. In jaar 1 ga ik voor het eerst bewust nadenken over wie ik ben en wat ik wil. Mijn leerdoelen zijn breed, de PDCA-cyclus staat nog in de kinderschoenen, en ik ontdek welke 'schil' ik te bieden heb.",
+    tags: [
+      { label: "PDCA-cyclus starten", bg: "#FAEEDA", color: "#633806" },
+      { label: "CV opstellen", bg: "#FAEEDA", color: "#633806" },
+      { label: "Motivatiebrief", bg: "#FAEEDA", color: "#633806" },
+      { label: "Functioneringsgesprek", bg: "#FAEEDA", color: "#633806" },
+    ]
+  },
+  {
+    icon: "🫙",
+    label: "Jaar 2\nTrekken",
+    bg: "#EAF3DE",
+    jaar: "Jaar 2",
+    title: "Schil + alcohol",
+    meta: "Eerste smaak komt vrij, combineren begint",
+    body: "Mijn citroenschil — mijn unieke kwaliteiten — wordt ondergedompeld in de alcohol van ervaring. Vakkennis, opdrachten, feedback en samenwerking laten langzaam iets vrijkomen. LinkedIn gaat live. Ik begin me te profileren en merk welke combinaties werken. Het duurt even, maar de essentie trekt al in.",
+    tags: [
+      { label: "LinkedIn actief (J2)", bg: "#EAF3DE", color: "#27500A" },
+      { label: "PDCA verdiepen", bg: "#EAF3DE", color: "#27500A" },
+      { label: "Showcase uitbouwen", bg: "#EAF3DE", color: "#27500A" },
+      { label: "Beoordelingsgesprek", bg: "#EAF3DE", color: "#27500A" },
+    ]
+  },
+  {
+    icon: "⚗️",
+    label: "Jaar 3\nHalf-fabrikaat",
+    bg: "#EEEDFE",
+    jaar: "Jaar 3 — Stage",
+    title: "Het half-fabrikaat",
+    meta: "De basis is sterk, maar nog niet af",
+    body: "Na de stage heb ik een half-fabrikaat. Je ruikt de limoncello al — de combinatie van theorie en praktijk heeft iets echts opgeleverd. Mijn video laat zien wie ik ben als professional in de praktijk. Het eindgesprek is het moment waarop ik laat zien wat er al in de fles zit.",
+    tags: [
+      { label: "Stageverslag", bg: "#EEEDFE", color: "#3C3489" },
+      { label: "Video (J3 stage)", bg: "#EEEDFE", color: "#3C3489" },
+      { label: "Eindgesprek stage", bg: "#EEEDFE", color: "#3C3489" },
+      { label: "Reflectie op groei", bg: "#EEEDFE", color: "#3C3489" },
+    ]
+  },
+  {
+    icon: "🍬",
+    label: "Jaar 4-S1\nSuiker",
+    bg: "#E1F5EE",
+    jaar: "Jaar 4 — Semester 1",
+    title: "Suiker toevoegen",
+    meta: "Verfijning, profileren, zachter worden",
+    body: "In J4S1 voeg ik de suiker toe. De scherpe randjes verdwijnen — ik leer mijn verhaal te vertellen, ik profileer me actief op de arbeidsmarkt en ik activeer mezelf als commercieel professional. Het profileringsgesprek is het moment waarop ik laat zien dat ik weet wie ik ben en wat ik te bieden heb.",
+    tags: [
+      { label: "Activatie", bg: "#E1F5EE", color: "#085041" },
+      { label: "Profileringsgesprek", bg: "#E1F5EE", color: "#085041" },
+      { label: "Profileringskit compleet", bg: "#E1F5EE", color: "#085041" },
+      { label: "Showcase afronden", bg: "#E1F5EE", color: "#085041" },
+    ]
+  },
+  {
+    icon: "🍾",
+    label: "Jaar 4-S2\nLimoncello",
+    bg: "#FAECE7",
+    jaar: "Jaar 4 — Semester 2",
+    title: "Water + eindproduct",
+    meta: "In balans, klaar voor de markt",
+    body: "Water brengt alles in balans en op de juiste sterkte. Het Persoonlijk Marktbewerkingsplan is mijn strategie om mezelf op de markt te zetten — precies zoals limoncello wordt gedoseerd en verpakt voor verkoop. Het Sollicitatie Case Interview is de fles die ik overhandig: helder, evenwichtig, klaar voor gebruik.",
+    tags: [
+      { label: "Marktbewerkingsplan", bg: "#FAECE7", color: "#712B13" },
+      { label: "Sollicitatie Case Interview", bg: "#FAECE7", color: "#712B13" },
+      { label: "Volledig profiel", bg: "#FAECE7", color: "#712B13" },
+      { label: "Commercieel econoom", bg: "#FAECE7", color: "#712B13" },
+    ]
+  }
+];
+
+let current = 0;
+
+function render() {
+  const row = document.getElementById('timelineRow');
+  const card = document.getElementById('detailCard');
+  const dots = document.getElementById('dots');
+
+  row.innerHTML = steps.map((s, i) => `
+    ${i > 0 ? '<div class="connector"></div>' : ''}
+    <button class="step-btn${i === current ? ' active' : ''}" onclick="go(${i})">
+      <div class="step-circle" style="background:${s.bg}">${s.icon}</div>
+      <span class="step-label">${s.label.replace('\n', '<br>')}</span>
+    </button>
+  `).join('');
+
+  const s = steps[current];
+  card.innerHTML = `
+    <div class="detail-jaar">${s.jaar}</div>
+    <span class="detail-icon">${s.icon}</span>
+    <div class="detail-title">${s.title}</div>
+    <div class="detail-meta">${s.meta}</div>
+    <hr class="divider">
+    <p class="detail-body">${s.body}</p>
+    <div class="tags">${s.tags.map(t =>
+      `<span class="tag" style="background:${t.bg};color:${t.color}">${t.label}</span>`
+    ).join('')}</div>
+  `;
+
+  dots.innerHTML = steps.map((_, i) =>
+    `<div class="dot${i === current ? ' active' : ''}" onclick="go(${i})"></div>`
+  ).join('');
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === steps.length - 1;
+}
+
+function go(i) {
+  current = i;
+  document.getElementById('detailCard').style.animation = 'none';
+  requestAnimationFrame(() => {
+    document.getElementById('detailCard').style.animation = '';
+    render();
+  });
+}
+
+function navigate(dir) { go(Math.max(0, Math.min(steps.length - 1, current + dir))); }
+
+render();
+</script>
+</body>
+</html>
